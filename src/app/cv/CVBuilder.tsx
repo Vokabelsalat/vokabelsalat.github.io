@@ -55,7 +55,7 @@ const sections: CVSection[] = [
   },
   {
     id: "publications",
-    title: "Publications",
+    title: "Selected Publications",
     items: publications.map((item, index) => ({
       id: `publications-${index}`,
       title: item.title,
@@ -117,16 +117,22 @@ const allIds = [
   ...sections.flatMap((section) => section.items.map((item) => item.id)),
 ];
 
-const imageToDataUrl = async (src: string) => {
-  const response = await fetch(src);
-  const blob = await response.blob();
-  return new Promise<string>((resolve, reject) => {
-    const reader = new FileReader();
-    reader.onload = () => resolve(String(reader.result));
-    reader.onerror = reject;
-    reader.readAsDataURL(blob);
-  });
+// Center-crops the image to a square (like object-cover in the preview) so exports don't distort it.
+const squareImageToDataUrl = async (src: string, size = 600) => {
+  const img = new window.Image();
+  img.src = src;
+  await img.decode();
+  const side = Math.min(img.naturalWidth, img.naturalHeight);
+  const canvas = document.createElement("canvas");
+  canvas.width = size;
+  canvas.height = size;
+  const context = canvas.getContext("2d");
+  if (!context) throw new Error("Canvas not supported");
+  context.drawImage(img, (img.naturalWidth - side) / 2, (img.naturalHeight - side) / 2, side, side, 0, 0, size, size);
+  return canvas.toDataURL("image/jpeg", 0.92);
 };
+
+const dataUrlToBytes = (dataUrl: string) => Uint8Array.from(atob(dataUrl.split(",")[1]), (char) => char.charCodeAt(0));
 
 function Checkbox({ checked, label, onChange }: { checked: boolean; label: string; onChange: () => void }) {
   return (
@@ -223,7 +229,7 @@ export function CVBuilder() {
     let photoData: string | null = null;
     if (includePhoto) {
       try {
-        photoData = await imageToDataUrl("/image001-1.jpg");
+        photoData = await squareImageToDataUrl("/image001-1.jpg");
       } catch {
         photoData = null;
       }
@@ -397,8 +403,7 @@ export function CVBuilder() {
     ];
 
     if (includePhoto) {
-      const photoResponse = await fetch("/image001-1.jpg");
-      const photo = new Uint8Array(await photoResponse.arrayBuffer());
+      const photo = dataUrlToBytes(await squareImageToDataUrl("/image001-1.jpg"));
       children.push(new Table({
         width: { size: 100, type: WidthType.PERCENTAGE },
         layout: TableLayoutType.FIXED,

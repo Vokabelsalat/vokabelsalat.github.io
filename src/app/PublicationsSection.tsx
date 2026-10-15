@@ -10,7 +10,7 @@ export const publications: Publication[] = [
     year: "2026",
     authors:
       "J. Kusnick",
-    reference: "9th Internation The Computational Models of Narrative (CMN'26)",
+    reference: "9th International Workshop on Computational Models of Narrative (CMN'26)",
     doi: "Visual_Narrative_Nubs__CMN26.pdf",
   },
   {
@@ -19,7 +19,7 @@ export const publications: Publication[] = [
     year: "2026",
     authors:
       "N. Montfort, and J. Kusnick",
-    reference: "9th Internation The Computational Models of Narrative (CMN'26)",
+    reference: "9th International Workshop on Computational Models of Narrative (CMN'26)",
     doi: "Off_the_Beaten_Plot__CMN_26.pdf",
   },
   {
