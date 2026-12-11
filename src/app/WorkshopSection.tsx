@@ -139,6 +139,18 @@ export const workshops: Workshop[] = [
     start: new Date("2026-07-29"),
   },
   {
+    title: "A Drawn Testimony: Reimagining Personal Holocaust Memories through Interactive Visual Narrative",
+    institution: "Part of the Digital Humanities Conference 2026, 27.-31. Jul. 2026",
+    authors: "A. Stevens, J. Kusnick, C. Hall, S. Jänicke,",
+    location: "Daejeon, South Korea",
+    date: "29. Jul. 2026",
+    details: [
+      "Talk"
+    ],
+    type: "point",
+    start: new Date("2026-07-29"),
+  },
+  {
     title: "Research Stay",
     institution: "MIT - Massachusetts Institute of Technology",
     authors: "J. Kusnick",
