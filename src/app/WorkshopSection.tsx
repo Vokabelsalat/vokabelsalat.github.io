@@ -74,6 +74,44 @@ export const workshops: Workshop[] = [
   //   },
   //   // Johannes Liem, Jakob Kusnick, Steffan Jänicke, Carina Doppler, Markus Passecker, Eva Mayr, Florian Windhager Data Driven Storytelling zu kulturellen Objekten und Biographien 14.3.2023 Luxemburg
   {
+    title: "66 Years of Machines Telling Stories (Abstracted) – Narrative Nubs and Their Visualization",
+    institution: "LEAD AI – Bergen University",
+    authors: "J. Kusnick",
+    location: "Bergen, Norway",
+    date: "24. Nov. 2026",
+    details: [
+      "Talk as part of the Bergen AI Symposium 2026 – LEAD AI"
+    ],
+    link: "https://youtu.be/rXj5ABL-T6g?si=0u5ufnfe_U3qGehe&t=10901",
+    type: "point",
+    start: new Date("2026-11-24"),
+  },
+  {
+    title: "More Than Six Decades of Story Generators, Made Visible",
+    institution: "National Autonomous University of Mexico",
+    authors: "J. Kusnick",
+    location: "Mexico City, Mexico",
+    date: "6. Nov. 2026",
+    details: [
+      "Talk as part of El Futuro de la Escritura: Narrativas Digitales e Inteligencia Artificial"
+    ],
+    type: "point",
+    start: new Date("2026-11-06"),
+  },
+  {
+    title: "What Remains in the Park – Erasing, Rewriting, and Printing Stories",
+    institution: "Casa de la Primera Imprenta de América (UAM)",
+    authors: "J. Kusnick",
+    location: "Mexico City, Mexico",
+    date: "5. Nov. 2026",
+    details: [
+      "Workshop as part of the FOLIO DIGITAL Symposium: Generating new narratives",
+    ],
+    link: "https://www4.uib.no/en/research/research-centres/center-for-digital-narrative/events/folio-digital-symposium-generating-new-narratives",
+    type: "point",
+    start: new Date("2026-11-05"),
+  },
+  {
     title: "The Fishbowl Leaks",
     institution: "Part of the After Virtual Reality Exhibition 2026, 15.-21. Oct. 2026",
     authors: "J. Kusnick",
@@ -119,7 +157,7 @@ export const workshops: Workshop[] = [
     title: "Open projector presentation on Visual Narrative Nubs",
     institution: "WordHack at Wonderville",
     authors: "J. Kusnick",
-    location: "Booklyn, New York, USA",
+    location: "Brooklyn, New York, USA",
     date: "19. Mar. 2026",
     link: "https://www.wonderville.nyc/events/wordhack-3-19-26",
     type: "point",
